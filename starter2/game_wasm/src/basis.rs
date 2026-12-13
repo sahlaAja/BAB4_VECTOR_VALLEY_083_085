@@ -11,14 +11,14 @@ pub fn spans_plane(_a: Vec2, _b: Vec2) -> bool {
 }
 
 /// Koordinat target dalam basis terurut (a, b).
-pub fn coordinates_in_basis(_a: Vec2, _b: Vec2, _target: Vec2) -> Option<(f32, f32)> {
+pub fn coordinates_in_basis(_a: Vec2, _b: Vec2, _target: Vec2) -> Option<Vec2> {
     let det = determinant(_a,_b);
     if det.abs() <= 1e-6_f32 {
         return None;
     }
-    let c1 = (_target.x * _b.y - _a.y * _target.y) / det;
+    let c1 = (_target.x * _b.y - _b.x * _target.y) / det;
     let c2 = (_a.x * _target.y - _target.x * _a.y) / det;
-    Some((c1, c2))
+    Some(Vec2::new(c1, c2))
 }
 
 #[cfg(test)]
